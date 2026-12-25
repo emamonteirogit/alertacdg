@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alerta Cañada de Gómez</title><meta name="theme-color" content="#071a2e">
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#071a2e;color:#fff;padding:16px}
+.card{background:linear-gradient(180deg,#123a5e,#0a243d);border-radius:28px;padding:24px;border:1px solid rgba(255,255,255,.12)}
+small{letter-spacing:3px;color:#9ecbff;font-weight:700;font-size:11px}
+h1{font-size:42px;line-height:1;margin:12px 0 6px}.temp{font-size:92px;font-weight:800;line-height:1;margin:18px 0 4px}.temp sup{font-size:38px;color:#9ecbff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:16px}
+.box b{font-size:24px;display:block;margin:8px 0 2px}.box span{font-size:12px;color:#a8bdd0}
+.canal{background:#fff;color:#111;border-radius:24px;padding:20px;margin-top:16px;text-align:center}
+.canal h2{margin:0 0 6px;font-size:22px}.canal p{margin:0 0 14px;color:#444;font-size:14px;line-height:1.4}
+.btn{display:block;background:#25D366;color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:16px;border-radius:16px}
+.btn small{display:block;font-weight:400;font-size:12px;opacity:.9;letter-spacing:0}
+.priv{font-size:12px;color:#666;margin-top:10px;line-height:1.4}
+.horas{display:flex;gap:10px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.hora{min-width:92px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:12px;text-align:center}.hora b{font-size:18px}
+</style></head><body>
+<div class="card"><small>PRONÓSTICO LOCAL</small><h1>Cañada de<br>Gómez</h1><div id="fecha" style="color:#a8bdd0">Cargando...</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="temp"><span id="temp">--</span><sup>°C</sup></div><b id="cond" style="font-size:19px">—</b><div id="sens" style="color:#a8bdd0;margin-top:6px">Sensación térmica: --°C</div></div><div style="font-size:72px">☁️</div></div>
+<div style="margin-top:12px;background:rgba(255,255,255,.08);display:inline-block;padding:8px 12px;border-radius:999px;font-size:13px">🟢 Datos meteorológicos recibidos</div>
+<div class="grid"><div class="box">💧 Humedad<b id="hum">--%</b><span>Humedad relativa</span></div><div class="box">💨 Viento<b id="vie">-- km/h</b><span id="vie2">—</span></div><div class="box">🌧️ Lluvia<b id="llu">--%</b><span>Probabilidad próxima hora</span></div><div class="box">🌡️ Sensación<b id="sen2">--°</b><span>Temperatura percibida</span></div></div>
+<h2 style="margin:22px 0 4px">Próximas horas</h2><div style="color:#a8bdd0;font-size:13px">Cómo evoluciona el tiempo durante el día</div><div class="horas" id="horas"></div></div>
+<div class="canal"><h2>🔔 Alertas de lluvia y tormenta</h2><p>Unite al canal y te avisamos cuando se venga lluvia o tormenta en Cañada de Gómez. <b>Solo lluvia y tormenta, sin spam.</b></p>
+<a class="btn" href="https://whatsapp.com/channel/0029VbDgzh18aKvCLsylhP1w" target="_blank">💬 Unirme al canal de alertas<small>Se abre en WhatsApp • Gratis</small></a>
+<div class="priv">🔒 Privado: nadie ve tu número ni vos ves el de los demás.<br>En iPhone y Android funciona igual. Podés salirte cuando quieras.</div></div>
+<p style="text-align:center;color:#7a8ea0;font-size:12px;margin:16px 0">Alerta Cañada de Gómez • Pronóstico local</p>
+<script>
+async function cargar(){try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-32.81&longitude=-61.39&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,precipitation_probability,weather_code&timezone=America%2FArgentina%2FCordoba&forecast_days=1');const d=await r.json();const c=d.current;document.getElementById('temp').textContent=Math.round(c.temperature_2m);document.getElementById('hum').textContent=c.relative_humidity_2m+'%';document.getElementById('vie').textContent=Math.round(c.wind_speed_10m)+' km/h';document.getElementById('vie2').textContent='Ráfagas '+Math.round(c.wind_gusts_10m)+' km/h';document.getElementById('sen2').textContent=Math.round(c.apparent_temperature)+'°';document.getElementById('sens').textContent='Sensación térmica: '+Math.round(c.apparent_temperature)+'°C';const mapa={0:'Despejado',1:'Mayormente despejado',2:'Parcialmente nublado',3:'Nublado',45:'Niebla',48:'Niebla',51:'Llovizna',53:'Llovizna',55:'Llovizna',61:'Lluvia',63:'Lluvia',65:'Lluvia fuerte',71:'Nieve',80:'Chaparrones',81:'Chaparrones',82:'Chaparrones fuertes',95:'Tormenta',96:'Tormenta con granizo',99:'Tormenta con granizo'};document.getElementById('cond').textContent=mapa[c.weather_code]||'Nublado';const h=new Date().getHours();document.getElementById('llu').textContent=(d.hourly.precipitation_probability[h]??0)+'%';document.getElementById('fecha').textContent=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let html='';for(let i=h;i<Math.min(h+6,24);i++){html+=`<div class="hora"><div>${i===h?'Ahora':String(i).padStart(2,'0')+':00'}</div><b>${Math.round(d.hourly.temperature_2m[i])}°</b><div style="font-size:12px;color:#a8bdd0">${d.hourly.precipitation_probability[i]}% lluvia</div></div>`}document.getElementById('horas').innerHTML=html;}catch(e){document.getElementById('fecha').textContent='Sin conexión - intentá de nuevo';}}cargar();setInterval(cargar,900000);
+</script></body></html>
