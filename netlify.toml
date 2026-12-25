@@ -1,0 +1,6 @@
+[build]
+  functions = "netlify/functions"
+
+[[scheduled-functions]]
+  path = "/.netlify/functions/revisar-clima"
+  schedule = "*/15 * * * *"
