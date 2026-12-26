@@ -33,4 +33,16 @@ export default async function handler(req, res){
     if(hayGranizo) lineas.push(`🧊 Granizo: POSIBLE a las ${horaGranizo} hs`);
     else lineas.push(`🧊 Granizo: NO`);
     // Eléctrica
-    if(hayElectrica) lineas.push(`⛈️ Tormenta eléctrica: POSIBLE a
+    if(hayElectrica) lineas.push(`⛈️ Tormenta eléctrica: POSIBLE a las ${horaElectrica} hs`);
+else lineas.push(`⛈️ Tormenta eléctrica: NO`);
+if(maxRafaga>=70) lineas.push(`💨 Viento: FUERTE - ${Math.round(maxRafaga)} km/h a las ${horaRafaga} hs`);
+else if(maxRafaga>=50) lineas.push(`💨 Viento: MODERADO - ${Math.round(maxRafaga)} km/h`);
+else lineas.push(`💨 Viento: TRANQUILO - ${Math.round(maxRafaga)} km/h`);
+let reco=hayGranizo?'No dejes el auto afuera y guardá cosas sueltas.':hayElectrica?'Desconectá electrodomésticos y no te refugies bajo árboles.':maxProb>=50?'Llevá paraguas y manejá con cuidado.':maxRafaga>=70?'Asegurá chapas y toldos.':'Día tranquilo, ideal para salir.';
+lineas.push(`\n💡 Recomendación: ${reco}`);
+lineas.push(`\n👉 Ver completo: https://alertacdgok.vercel.app`);
+const texto=lineas.join('\n');
+const tg=await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:process.env.TELEGRAM_CHAT_ID,text:texto})});
+return res.status(200).json({ok:true,enviado:tg.ok});
+}catch(e){return res.status(500).json({ok:false,error:String(e)});}
+}
