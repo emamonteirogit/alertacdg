@@ -1,3 +1,3 @@
 {
-  "crons": [{ "path": "/api/revisar-clima", "schedule": "*/15 * * * *" }]
+  "crons": [{ "path": "/api/revisar-clima", "schedule": "0 13 * * *" }]
 }
